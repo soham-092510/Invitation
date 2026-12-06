@@ -113,7 +113,7 @@ export const App: React.FC = () => {
       <PalaceFloralWorld active={isOpened} />
 
       <OpeningScreen
-        eyebrow={invitationData.opening.eyebrow}
+        residenceMarathi={invitationData.opening.residenceMarathi}
         title={invitationData.opening.title}
         subtitle={invitationData.opening.subtitle}
         tapPrompt={invitationData.opening.tapPrompt}

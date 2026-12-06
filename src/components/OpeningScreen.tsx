@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { CameoFoliageHalo, EmbossedDoorFloral } from './FloralAssets';
+import { GoldenDiyaAccent } from './RoyalOrnaments';
 
 interface OpeningScreenProps {
-  eyebrow: string;
+  residenceMarathi: string;
   title: string;
   subtitle: string;
   tapPrompt: string;
@@ -12,14 +13,13 @@ interface OpeningScreenProps {
 }
 
 /**
- * Ivory & Antique Gold Double Palace Doors Opening Screen (inspired by Image 1):
- * - Two ivory-cream doors meeting along a sculpted vertical gold-trimmed center seam
- * - Richly embossed 3D white roses & antique gold foliage cascading from all 4 corners
- * - Centered oval ivory-and-gold cameo medallion ("Tap to Open") with filigree halo
- * - Smooth 3D door parting reveal on tap
+ * Ivory & Antique Gold Double Palace Doors Opening Screen:
+ * - Housewarming Invitation on a clean single line
+ * - Separate, designful Marathi "रामशेव" centerpiece with golden diyas & filigree
+ * - Centered oval ivory-and-gold cameo medallion ("Tap to Open") over the door seam
  */
 export const OpeningScreen: React.FC<OpeningScreenProps> = ({
-  eyebrow,
+  residenceMarathi,
   title,
   subtitle,
   tapPrompt,
@@ -103,59 +103,68 @@ export const OpeningScreen: React.FC<OpeningScreenProps> = ({
         />
       </div>
 
-      {/* Subtle header crest above cameo */}
-      <div className="opening-door-header">
-        <p className="opening-door-eyebrow">{eyebrow}</p>
-        <h2 className="opening-door-title">रामशेव &middot; {title}</h2>
-        <p className="opening-door-subtitle">{subtitle}</p>
-      </div>
+      {/* Centered Vertical Stage preventing overlap on any screen */}
+      <div className="opening-door-stage">
+        <div className="opening-door-header">
+          <h2 className="opening-door-title">{title}</h2>
+          <p className="opening-door-subtitle">{subtitle}</p>
 
-      {/* Centered Oval Cameo Medallion ("Tap to Open") */}
-      <div className="cameo-center-wrap">
-        <CameoFoliageHalo className="cameo-foliage-halo" />
+          <div className="opening-marathi-crest">
+            <span className="opening-marathi-wing" aria-hidden="true" />
+            <GoldenDiyaAccent size={28} />
+            <div className="opening-marathi-name" lang="mr">
+              {residenceMarathi}
+            </div>
+            <GoldenDiyaAccent size={28} />
+            <span className="opening-marathi-wing opening-marathi-wing--right" aria-hidden="true" />
+          </div>
+        </div>
 
-        <button
-          type="button"
-          className="cameo-oval-btn"
-          onClick={handleTriggerOpen}
-          disabled={!assetsReady}
-          aria-label={assetsReady ? tapPrompt : loadingLabel}
-        >
-          <span className="cameo-inner-ring">
-            {/* Top tiny golden filigree sprig */}
-            <svg width="40" height="18" viewBox="0 0 40 18" fill="none" aria-hidden="true">
-              <path
-                d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
-                stroke="#b08d45"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-              <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
-            </svg>
+        {/* Centered Oval Cameo Medallion ("Tap to Open") */}
+        <div className="cameo-center-wrap">
+          <CameoFoliageHalo className="cameo-foliage-halo" />
 
-            <span className="cameo-tap-text">
-              {assetsReady ? 'Tap to\nOpen' : 'Loading…'}
+          <button
+            type="button"
+            className="cameo-oval-btn"
+            onClick={handleTriggerOpen}
+            disabled={!assetsReady}
+            aria-label={assetsReady ? tapPrompt : loadingLabel}
+          >
+            <span className="cameo-inner-ring">
+              <svg width="40" height="18" viewBox="0 0 40 18" fill="none" aria-hidden="true">
+                <path
+                  d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
+                  stroke="#b08d45"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
+              </svg>
+
+              <span className="cameo-tap-text">
+                {assetsReady ? 'Tap to\nOpen' : 'Loading…'}
+              </span>
+
+              <svg
+                width="40"
+                height="18"
+                viewBox="0 0 40 18"
+                fill="none"
+                aria-hidden="true"
+                style={{ transform: 'scaleY(-1)' }}
+              >
+                <path
+                  d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
+                  stroke="#b08d45"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
+              </svg>
             </span>
-
-            {/* Bottom tiny golden filigree sprig */}
-            <svg
-              width="40"
-              height="18"
-              viewBox="0 0 40 18"
-              fill="none"
-              aria-hidden="true"
-              style={{ transform: 'scaleY(-1)' }}
-            >
-              <path
-                d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
-                stroke="#b08d45"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-              <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
-            </svg>
-          </span>
-        </button>
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -409,46 +409,92 @@ svg {
   right: -14px;
 }
 
+.opening-door-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 3.2vh, 2rem);
+  width: min(94vw, 560px);
+  padding: 1rem 0.5rem;
+}
+
 .opening-door-header {
-  position: absolute;
-  top: clamp(1.4rem, 5vh, 3rem);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
   text-align: center;
-  width: min(88vw, 440px);
   pointer-events: none;
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
 .opening-overlay--opening .opening-door-header {
   opacity: 0;
-  transform: translateX(-50%) translateY(-14px);
-}
-
-.opening-door-eyebrow {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--metallic-gold);
-  margin: 0 0 0.25rem;
+  transform: translateY(-14px);
 }
 
 .opening-door-title {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+  font-size: clamp(1rem, 3.6vw, 1.48rem);
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: var(--ink-primary);
-  margin: 0 0 0.15rem;
+  margin: 0 0 0.25rem;
 }
 
 .opening-door-subtitle {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 3vw, 1.24rem);
   color: var(--ink-secondary);
-  margin: 0;
+  margin: 0 0 0.7rem;
+}
+
+.opening-marathi-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.42rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 161, 91, 0.52);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(245, 235, 212, 0.78) 100%
+  );
+  box-shadow: 0 12px 30px -14px rgba(176, 141, 69, 0.38),
+    inset 0 0 16px rgba(255, 255, 255, 0.9);
+}
+
+.opening-marathi-wing {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c6a15b);
+}
+
+.opening-marathi-wing--right {
+  background: linear-gradient(90deg, #c6a15b, transparent);
+}
+
+.opening-marathi-name {
+  font-family: var(--font-marathi);
+  font-size: clamp(2.1rem, 6.8vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  padding: 0 0.15rem;
+  background: linear-gradient(
+    135deg,
+    #8d6c2c 0%,
+    #c6a15b 40%,
+    #4b3a22 70%,
+    #b08d45 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(198, 161, 91, 0.3));
 }
 
 .cameo-center-wrap {

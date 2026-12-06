@@ -155,6 +155,20 @@
     width: 162px;
   }
 
+  .opening-door-title {
+    font-size: 0.94rem;
+    letter-spacing: 0.08em;
+  }
+
+  .opening-marathi-crest {
+    padding: 0.35rem 0.95rem;
+    gap: 0.4rem;
+  }
+
+  .opening-marathi-wing {
+    width: 14px;
+  }
+
   .cameo-oval-btn {
     width: 124px;
     height: 162px;

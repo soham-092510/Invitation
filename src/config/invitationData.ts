@@ -38,7 +38,7 @@ export interface InvitationConfig {
     inkMuted: string;
   };
   opening: {
-    eyebrow: string;
+    residenceMarathi: string;
     title: string;
     subtitle: string;
     tapPrompt: string;
@@ -146,10 +146,10 @@ export const invitationData: InvitationConfig = {
     inkMuted: '#7c6b51',
   },
   opening: {
-    eyebrow: 'Royal Floral Palace',
+    residenceMarathi: 'रामशेव',
     title: 'Housewarming Invitation',
     subtitle: 'From Gaikwad Family',
-    tapPrompt: 'Tap the Moonlit Bow to Open',
+    tapPrompt: 'Tap the Cameo to Open',
     loadingLabel: 'Preparing your invitation…',
   },
   hero: {
