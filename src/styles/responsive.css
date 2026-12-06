@@ -1,0 +1,167 @@
+@media (max-width: 1080px) {
+  .floral-rail {
+    width: clamp(82px, 12vw, 138px);
+    opacity: 0.82;
+  }
+
+  .floral-rail--mist {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Adapt perimeter garden cleanly into non-overlapping corners on mobile */
+  .floral-rail {
+    width: 88px;
+    opacity: 0.72;
+  }
+
+  .floral-rail--left {
+    left: -26px;
+  }
+
+  .floral-rail--right {
+    right: -26px;
+  }
+
+  .floral-slot--mid {
+    display: none;
+  }
+
+  .floral-top-garland {
+    width: 104vw;
+    top: -4px;
+  }
+
+  .timeline-editorial::before {
+    left: 20px;
+    transform: none;
+  }
+
+  .timeline-row,
+  .timeline-row--right {
+    justify-content: flex-end;
+    padding-left: 54px;
+    margin-bottom: 1.35rem;
+  }
+
+  .timeline-medallion {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .timeline-row--right .timeline-medallion {
+    border-radius: 20px;
+  }
+
+  .timeline-node {
+    left: 20px;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-wrap {
+    padding: 2.85rem 1rem;
+  }
+
+  .hero-section {
+    padding: 4.5rem 0.9rem 2.5rem;
+  }
+
+  .hero-arch-card {
+    padding: 3.15rem 1.3rem 2.35rem;
+    border-radius: 190px 190px 26px 26px;
+  }
+
+  .hero-arch-card::before {
+    border-radius: 178px 178px 18px 18px;
+  }
+
+  .hero-arch-card::after {
+    border-radius: 168px 168px 12px 12px;
+  }
+
+  .royal-scroll-composition,
+  .venue-pavilion,
+  .rsvp-ledger {
+    padding: 2.15rem 1.25rem;
+  }
+
+  .scratch-sanctuary {
+    padding: 2.15rem 1.15rem;
+    border-radius: 120px 120px 26px 26px;
+  }
+
+  .countdown-grid {
+    gap: 0.55rem;
+  }
+
+  .countdown-niche {
+    padding: 1.15rem 0.35rem 1rem;
+    border-radius: 70px 70px 14px 14px;
+  }
+
+  .countdown-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .attendance-options {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-actions {
+    flex-direction: column;
+  }
+
+  .btn-royal-primary,
+  .btn-royal-secondary {
+    width: 100%;
+  }
+
+  .audio-fab {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .host-signature-watermark {
+    right: 0.75rem;
+    bottom: 0.72rem;
+    padding: 0.24rem 0.75rem 0.2rem;
+    font-size: 1.24rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .floral-rail {
+    width: 68px;
+    opacity: 0.62;
+  }
+
+  .opening-frame {
+    padding: 2.15rem 1.15rem 1.85rem;
+  }
+
+  .scratch-heart-stage {
+    width: 270px;
+    height: 252px;
+  }
+
+  .door-floral {
+    width: 162px;
+  }
+
+  .cameo-oval-btn {
+    width: 124px;
+    height: 162px;
+  }
+
+  .cameo-foliage-halo {
+    width: 215px;
+    height: 235px;
+  }
+}
