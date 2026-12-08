@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PhotoMoment } from '../config/invitationData';
-import { GoldPearlDivider, PalaceMandalaCorner } from './RoyalOrnaments';
-import { IvoryRoseArrangement } from './FloralAssets';
+import { GoldPearlDivider } from './RoyalOrnaments';
 import { useScrollReveal } from '../utils/useScrollReveal';
 
 interface PhotoGallerySectionProps {
@@ -36,33 +35,6 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({
       }`}
     >
       <div className="venue-pavilion" style={{ textAlign: 'center' }}>
-        <PalaceMandalaCorner position="top-left" size={72} />
-        <PalaceMandalaCorner position="top-right" size={72} />
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-gentle"
-          style={{
-            position: 'absolute',
-            bottom: '-10px',
-            left: '-10px',
-            width: '88px',
-            transform: 'scaleY(-1)',
-            pointerEvents: 'none',
-          }}
-        />
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-slow-alt"
-          style={{
-            position: 'absolute',
-            bottom: '-10px',
-            right: '-10px',
-            width: '88px',
-            transform: 'scale(-1, -1)',
-            pointerEvents: 'none',
-          }}
-        />
-
         <p className="section-eyebrow">Our New Home</p>
         <h2 className="section-heading">Home Gallery</h2>
         <GoldPearlDivider compact />
@@ -70,9 +42,8 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({
         <div
           style={{
             position: 'relative',
-            maxWidth: '420px',
-            margin: '1.25rem auto 0',
-            borderRadius: '20px',
+            margin: '1rem auto 0',
+            borderRadius: '16px',
             overflow: 'hidden',
             border: '1px solid var(--border-gold-strong)',
           }}
@@ -81,14 +52,14 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({
             src={current.src}
             alt={current.caption || 'New home preview'}
             loading="lazy"
-            style={{ width: '100%', height: '320px', objectFit: 'cover' }}
+            style={{ width: '100%', height: '270px', objectFit: 'cover' }}
           />
           {photos.length > 1 && (
             <div
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                padding: '0.65rem 0.9rem',
+                padding: '0.6rem 0.85rem',
                 background: 'linear-gradient(135deg, #c6a15b, #b08d45)',
                 color: '#ffffff',
                 alignItems: 'center',
@@ -107,7 +78,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({
               >
                 <ChevronLeft size={18} />
               </button>
-              <span style={{ fontSize: '0.84rem' }}>{current.caption}</span>
+              <span style={{ fontSize: '0.82rem' }}>{current.caption}</span>
               <button
                 type="button"
                 onClick={handleNext}

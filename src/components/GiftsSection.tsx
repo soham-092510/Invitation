@@ -1,7 +1,6 @@
 import React from 'react';
 import { Gift } from 'lucide-react';
-import { GoldPearlDivider, PalaceMandalaCorner } from './RoyalOrnaments';
-import { IvoryRoseArrangement } from './FloralAssets';
+import { GoldPearlDivider } from './RoyalOrnaments';
 import { useScrollReveal } from '../utils/useScrollReveal';
 
 interface GiftsSectionProps {
@@ -24,37 +23,8 @@ export const GiftsSection: React.FC<GiftsSectionProps> = ({
       }`}
     >
       <div className="gifts-vignette">
-        <PalaceMandalaCorner position="top-left" size={68} />
-        <PalaceMandalaCorner position="top-right" size={68} />
-
-        <IvoryRoseArrangement
-          variant="orchid-spray"
-          className="animate-sway-slow"
-          style={{
-            position: 'absolute',
-            bottom: '-8px',
-            left: '-6px',
-            width: '78px',
-            pointerEvents: 'none',
-            opacity: 0.82,
-          }}
-        />
-        <IvoryRoseArrangement
-          variant="orchid-spray"
-          className="animate-sway-gentle"
-          style={{
-            position: 'absolute',
-            bottom: '-8px',
-            right: '-6px',
-            width: '78px',
-            transform: 'scaleX(-1)',
-            pointerEvents: 'none',
-            opacity: 0.82,
-          }}
-        />
-
         <div className="gifts-emblem-ring" aria-hidden="true">
-          <Gift size={24} color="#b08d45" />
+          <Gift size={22} color="#b08d45" />
         </div>
         <h2 className="section-heading">{heading}</h2>
         <GoldPearlDivider compact />

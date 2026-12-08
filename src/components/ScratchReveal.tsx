@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CalendarPlus, Sparkles } from 'lucide-react';
-import { GoldPearlDivider, PalaceMandalaCorner } from './RoyalOrnaments';
-import { IvoryRoseArrangement } from './FloralAssets';
+import { GoldPearlDivider } from './RoyalOrnaments';
 import { downloadCalendarInvite } from '../utils/calendar';
 import { useScrollReveal } from '../utils/useScrollReveal';
 
@@ -299,34 +298,6 @@ export const ScratchReveal: React.FC<ScratchRevealProps> = ({
       }`}
     >
       <div className="scratch-sanctuary">
-        <PalaceMandalaCorner position="top-left" size={70} />
-        <PalaceMandalaCorner position="bottom-right" size={70} />
-
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-slow-alt"
-          style={{
-            position: 'absolute',
-            top: '-10px',
-            right: '-8px',
-            width: '104px',
-            transform: 'scaleX(-1)',
-            pointerEvents: 'none',
-          }}
-        />
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-gentle"
-          style={{
-            position: 'absolute',
-            bottom: '-10px',
-            left: '-8px',
-            width: '96px',
-            transform: 'scaleY(-1)',
-            pointerEvents: 'none',
-          }}
-        />
-
         <p className="section-eyebrow">Interactive Keepsake</p>
         <h2 className="scratch-heading-cursive">{heading}</h2>
         <GoldPearlDivider compact />

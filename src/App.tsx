@@ -110,7 +110,6 @@ export const App: React.FC = () => {
     <div className="invitation-shell" style={themeVars}>
       <div className="sunlit-shadow-overlay" aria-hidden="true" />
       <ParticleCanvas ref={particleRef} active={isOpened} />
-      <PalaceFloralWorld active={isOpened} />
 
       <OpeningScreen
         residenceMarathi={invitationData.opening.residenceMarathi}
@@ -128,114 +127,118 @@ export const App: React.FC = () => {
         } ${isEnteringGarden ? 'invitation-main--palace-entering' : ''}`}
         aria-hidden={!isOpened}
       >
-        <HeroSection
-          eyebrow={invitationData.hero.eyebrow}
-          leadText={invitationData.hero.leadText}
-          residenceMarathi={invitationData.hero.residenceMarathi}
-          familyLine={invitationData.hero.familyLine}
-          blessingText={invitationData.hero.blessingText}
-          scrollHint={invitationData.hero.scrollHint}
-          onExploreClick={handleExploreClick}
-        />
+        <div className="continuous-gold-frame">
+          <PalaceFloralWorld active={isOpened} />
 
-        <SectionFlowConnector />
+          <HeroSection
+            eyebrow={invitationData.hero.eyebrow}
+            leadText={invitationData.hero.leadText}
+            residenceMarathi={invitationData.hero.residenceMarathi}
+            familyLine={invitationData.hero.familyLine}
+            blessingText={invitationData.hero.blessingText}
+            scrollHint={invitationData.hero.scrollHint}
+            onExploreClick={handleExploreClick}
+          />
 
-        <InvitationSection
-          heading={invitationData.openingInvitation.heading}
-          message={invitationData.openingInvitation.message}
-        />
+          <SectionFlowConnector />
 
-        <SectionFlowConnector />
+          <InvitationSection
+            heading={invitationData.openingInvitation.heading}
+            message={invitationData.openingInvitation.message}
+          />
 
-        <ScratchReveal
-          heading={invitationData.scratchReveal.heading}
-          instruction={invitationData.scratchReveal.instruction}
-          foilTitle={invitationData.scratchReveal.foilTitle}
-          foilSubtitle={invitationData.scratchReveal.foilSubtitle}
-          revealedBadge={invitationData.scratchReveal.revealedBadge}
-          saveTheDateLabel={invitationData.scratchReveal.saveTheDateLabel}
-          formattedDate={invitationData.scratchReveal.formattedDate}
-          formattedDay={invitationData.scratchReveal.formattedDay}
-          formattedTime={invitationData.scratchReveal.formattedTime}
-          residence={`${invitationData.hero.residenceMarathi} — ${invitationData.familyAttribution}`}
-          venueAddress={invitationData.venue.mapsUrl || invitationData.venue.address}
-          eventDate={invitationData.countdown.eventDate}
-          eventTime={invitationData.countdown.eventTime}
-          timezone={invitationData.countdown.timezone}
-        />
+          <SectionFlowConnector />
 
-        <SectionFlowConnector />
+          <ScratchReveal
+            heading={invitationData.scratchReveal.heading}
+            instruction={invitationData.scratchReveal.instruction}
+            foilTitle={invitationData.scratchReveal.foilTitle}
+            foilSubtitle={invitationData.scratchReveal.foilSubtitle}
+            revealedBadge={invitationData.scratchReveal.revealedBadge}
+            saveTheDateLabel={invitationData.scratchReveal.saveTheDateLabel}
+            formattedDate={invitationData.scratchReveal.formattedDate}
+            formattedDay={invitationData.scratchReveal.formattedDay}
+            formattedTime={invitationData.scratchReveal.formattedTime}
+            residence={`${invitationData.hero.residenceMarathi} — ${invitationData.familyAttribution}`}
+            venueAddress={invitationData.venue.mapsUrl || invitationData.venue.address}
+            eventDate={invitationData.countdown.eventDate}
+            eventTime={invitationData.countdown.eventTime}
+            timezone={invitationData.countdown.timezone}
+          />
 
-        <Countdown
-          heading={invitationData.countdown.heading}
-          timezone={invitationData.countdown.timezone}
-          targets={invitationData.countdown.targets}
-          startedTitle={invitationData.countdown.startedTitle}
-          startedMessage={invitationData.countdown.startedMessage}
-        />
+          <SectionFlowConnector />
 
-        <SectionFlowConnector />
+          <Countdown
+            heading={invitationData.countdown.heading}
+            timezone={invitationData.countdown.timezone}
+            targets={invitationData.countdown.targets}
+            startedTitle={invitationData.countdown.startedTitle}
+            startedMessage={invitationData.countdown.startedMessage}
+          />
 
-        <ProgramTimeline
-          heading={invitationData.timeline.heading}
-          dateHeading={invitationData.timeline.dateHeading}
-          events={invitationData.timeline.events}
-        />
+          <SectionFlowConnector />
 
-        <SectionFlowConnector />
+          <ProgramTimeline
+            heading={invitationData.timeline.heading}
+            dateHeading={invitationData.timeline.dateHeading}
+            events={invitationData.timeline.events}
+          />
 
-        <VenueSection
-          heading={invitationData.venue.heading}
-          name={invitationData.venue.name}
-          address={invitationData.venue.address}
-          mapsUrl={invitationData.venue.mapsUrl}
-          directionsLabel={invitationData.venue.directionsLabel}
-          copyAddressLabel={invitationData.venue.copyAddressLabel}
-          copiedLabel={invitationData.venue.copiedLabel}
-        />
+          <SectionFlowConnector />
 
-        <SectionFlowConnector />
+          <VenueSection
+            heading={invitationData.venue.heading}
+            name={invitationData.venue.name}
+            address={invitationData.venue.address}
+            mapsUrl={invitationData.venue.mapsUrl}
+            directionsLabel={invitationData.venue.directionsLabel}
+            copyAddressLabel={invitationData.venue.copyAddressLabel}
+            copiedLabel={invitationData.venue.copiedLabel}
+          />
 
-        <GiftsSection
-          heading={invitationData.gifts.heading}
-          message={invitationData.gifts.message}
-        />
+          <SectionFlowConnector />
 
-        <PhotoGallerySection photos={invitationData.photos} />
+          <GiftsSection
+            heading={invitationData.gifts.heading}
+            message={invitationData.gifts.message}
+          />
 
-        <SectionFlowConnector />
+          <PhotoGallerySection photos={invitationData.photos} />
 
-        <RSVPSection
-          heading={invitationData.rsvp.heading}
-          subtitle={invitationData.rsvp.subtitle}
-          hostPhoneDisplay={invitationData.rsvp.hostPhoneDisplay}
-          hostWhatsappDigits={invitationData.rsvp.hostWhatsappDigits}
-          nameLabel={invitationData.rsvp.nameLabel}
-          namePlaceholder={invitationData.rsvp.namePlaceholder}
-          phoneLabel={invitationData.rsvp.phoneLabel}
-          phonePlaceholder={invitationData.rsvp.phonePlaceholder}
-          attendanceLabel={invitationData.rsvp.attendanceLabel}
-          yesOption={invitationData.rsvp.yesOption}
-          noOption={invitationData.rsvp.noOption}
-          messageLabel={invitationData.rsvp.messageLabel}
-          messagePlaceholder={invitationData.rsvp.messagePlaceholder}
-          submitLabel={invitationData.rsvp.submitLabel}
-          submittingLabel={invitationData.rsvp.submittingLabel}
-          successTitle={invitationData.rsvp.successTitle}
-          whatsappCtaLabel={invitationData.rsvp.whatsappCtaLabel}
-          demoNote={invitationData.rsvp.demoNote}
-        />
+          <SectionFlowConnector />
 
-        <ClosingSection
-          residenceMarathi={invitationData.closing.residenceMarathi}
-          familyLine={invitationData.closing.familyLine}
-          message={invitationData.closing.message}
-          replayLabel={invitationData.closing.replayLabel}
-          footerCreditPrefix={invitationData.closing.footerCreditPrefix}
-          footerAuthorName={invitationData.closing.footerAuthorName}
-          footerSubtext={invitationData.closing.footerSubtext}
-          onReplayOpening={handleReplayOpening}
-        />
+          <RSVPSection
+            heading={invitationData.rsvp.heading}
+            subtitle={invitationData.rsvp.subtitle}
+            hostPhoneDisplay={invitationData.rsvp.hostPhoneDisplay}
+            hostWhatsappDigits={invitationData.rsvp.hostWhatsappDigits}
+            nameLabel={invitationData.rsvp.nameLabel}
+            namePlaceholder={invitationData.rsvp.namePlaceholder}
+            phoneLabel={invitationData.rsvp.phoneLabel}
+            phonePlaceholder={invitationData.rsvp.phonePlaceholder}
+            attendanceLabel={invitationData.rsvp.attendanceLabel}
+            yesOption={invitationData.rsvp.yesOption}
+            noOption={invitationData.rsvp.noOption}
+            messageLabel={invitationData.rsvp.messageLabel}
+            messagePlaceholder={invitationData.rsvp.messagePlaceholder}
+            submitLabel={invitationData.rsvp.submitLabel}
+            submittingLabel={invitationData.rsvp.submittingLabel}
+            successTitle={invitationData.rsvp.successTitle}
+            whatsappCtaLabel={invitationData.rsvp.whatsappCtaLabel}
+            demoNote={invitationData.rsvp.demoNote}
+          />
+
+          <ClosingSection
+            residenceMarathi={invitationData.closing.residenceMarathi}
+            familyLine={invitationData.closing.familyLine}
+            message={invitationData.closing.message}
+            replayLabel={invitationData.closing.replayLabel}
+            footerCreditPrefix={invitationData.closing.footerCreditPrefix}
+            footerAuthorName={invitationData.closing.footerAuthorName}
+            footerSubtext={invitationData.closing.footerSubtext}
+            onReplayOpening={handleReplayOpening}
+          />
+        </div>
       </main>
 
       {isOpened && (

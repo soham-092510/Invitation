@@ -5,8 +5,7 @@ import {
   getTargetTimestampInTimezone,
   padTwoDigits,
 } from '../utils/countdown';
-import { GoldPearlDivider, PalaceMandalaCorner } from './RoyalOrnaments';
-import { IvoryRoseArrangement } from './FloralAssets';
+import { GoldPearlDivider } from './RoyalOrnaments';
 import { useScrollReveal } from '../utils/useScrollReveal';
 
 interface CountdownProps {
@@ -54,34 +53,6 @@ export const Countdown: React.FC<CountdownProps> = ({
       }`}
     >
       <div className="countdown-pavilion">
-        <PalaceMandalaCorner position="top-left" size={72} />
-        <PalaceMandalaCorner position="top-right" size={72} />
-
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-slow"
-          style={{
-            position: 'absolute',
-            bottom: '-10px',
-            left: '-8px',
-            width: '86px',
-            transform: 'scaleY(-1)',
-            pointerEvents: 'none',
-          }}
-        />
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-gentle"
-          style={{
-            position: 'absolute',
-            bottom: '-10px',
-            right: '-8px',
-            width: '86px',
-            transform: 'scale(-1, -1)',
-            pointerEvents: 'none',
-          }}
-        />
-
         <p className="section-eyebrow">Until We Gather</p>
         <h2 className="section-heading">{heading}</h2>
         <GoldPearlDivider compact />
@@ -96,7 +67,7 @@ export const Countdown: React.FC<CountdownProps> = ({
           ];
 
           return (
-            <div key={target.id} className="countdown-day-block">
+            <div key={target.id}>
               <h3 className="countdown-day-title">{target.label}</h3>
               <p className="countdown-day-sub">{target.subtitle}</p>
 

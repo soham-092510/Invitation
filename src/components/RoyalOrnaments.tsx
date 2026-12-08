@@ -285,22 +285,18 @@ export const HouseCrestIcon: React.FC = () => (
 
 export const SectionFlowConnector: React.FC = () => (
   <div className="section-connector" aria-hidden="true">
-    <svg width="110" height="58" viewBox="0 0 110 58" fill="none">
+    <svg width="260" height="38" viewBox="0 0 260 38" fill="none">
+      <line x1="16" y1="12" x2="112" y2="12" stroke="rgba(198, 161, 91, 0.55)" strokeWidth="1" />
       <path
-        d="M55 2V56"
-        stroke="rgba(198, 161, 91, 0.58)"
-        strokeWidth="1.2"
-        strokeDasharray="3 4"
+        d="M130 16.5C128.4 15.1 125.5 13 125.5 10.6C125.5 9.1 126.7 8 128.1 8C129 8 129.6 8.5 130 9.1C130.4 8.5 131 8 131.9 8C133.3 8 134.5 9.1 134.5 10.6C134.5 13 131.6 15.1 130 16.5Z"
+        fill="#c6a15b"
       />
+      <line x1="148" y1="12" x2="244" y2="12" stroke="rgba(198, 161, 91, 0.55)" strokeWidth="1" />
       <path
-        d="M55 18C44 18 36 23 36 29C36 35 44 40 55 40C66 40 74 35 74 29C74 23 66 18 55 18Z"
-        stroke="#c6a15b"
-        strokeWidth="1"
-        fill="rgba(255, 252, 247, 0.9)"
+        d="M24 30C68 24 98 34 130 29C162 24 192 34 236 29"
+        stroke="rgba(198, 161, 91, 0.35)"
+        strokeWidth="0.9"
       />
-      <circle cx="55" cy="29" r="3.6" fill="#ffffff" stroke="#b08d45" strokeWidth="1" />
-      <circle cx="24" cy="29" r="2.2" fill="#e8d5a3" />
-      <circle cx="86" cy="29" r="2.2" fill="#e8d5a3" />
     </svg>
   </div>
 );

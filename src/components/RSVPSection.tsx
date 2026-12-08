@@ -10,8 +10,7 @@ import {
   type AttendanceChoice,
   type RsvpValidationErrors,
 } from '../utils/validation';
-import { GoldPearlDivider, PalaceMandalaCorner } from './RoyalOrnaments';
-import { IvoryRoseArrangement } from './FloralAssets';
+import { GoldPearlDivider } from './RoyalOrnaments';
 import { useScrollReveal } from '../utils/useScrollReveal';
 
 interface RSVPSectionProps {
@@ -129,33 +128,6 @@ export const RSVPSection: React.FC<RSVPSectionProps> = ({
       }`}
     >
       <div className="rsvp-ledger">
-        <PalaceMandalaCorner position="bottom-left" size={70} />
-        <PalaceMandalaCorner position="bottom-right" size={70} />
-
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-slow"
-          style={{
-            position: 'absolute',
-            top: '-10px',
-            left: '-10px',
-            width: '92px',
-            pointerEvents: 'none',
-          }}
-        />
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-gentle"
-          style={{
-            position: 'absolute',
-            top: '-10px',
-            right: '-10px',
-            width: '92px',
-            transform: 'scaleX(-1)',
-            pointerEvents: 'none',
-          }}
-        />
-
         <p className="section-eyebrow">Kindly Respond</p>
         <h2 className="section-heading">{heading}</h2>
         <p

@@ -1,12 +1,7 @@
 import React from 'react';
 import { RotateCcw } from 'lucide-react';
-import {
-  GoldenDiyaAccent,
-  GoldPearlDivider,
-  PalaceMandalaCorner,
-  RoyalPalaceArchCrown,
-} from './RoyalOrnaments';
-import { HangingPearlGarland, IvoryRoseArrangement } from './FloralAssets';
+import { GoldenDiyaAccent, GoldPearlDivider } from './RoyalOrnaments';
+import { HangingPearlGarland } from './FloralAssets';
 
 interface ClosingSectionProps {
   residenceMarathi: string;
@@ -32,112 +27,77 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({
   return (
     <footer className="closing-section">
       <div
-        className="section-wrap"
-        style={{ paddingTop: '1.25rem', paddingBottom: '2.5rem' }}
+        aria-hidden="true"
+        style={{
+          maxWidth: '340px',
+          margin: '0 auto 0.5rem',
+          opacity: 0.9,
+        }}
       >
-        <div className="closing-arch-frame">
-          <PalaceMandalaCorner position="bottom-left" size={78} />
-          <PalaceMandalaCorner position="bottom-right" size={78} />
+        <HangingPearlGarland />
+      </div>
 
-          <IvoryRoseArrangement
-            variant="corner-bloom"
-            className="animate-sway-gentle"
-            style={{
-              position: 'absolute',
-              top: '-18px',
-              left: '-14px',
-              width: '126px',
-              pointerEvents: 'none',
-            }}
-          />
-          <IvoryRoseArrangement
-            variant="corner-bloom"
-            className="animate-sway-slow-alt"
-            style={{
-              position: 'absolute',
-              top: '-18px',
-              right: '-14px',
-              width: '126px',
-              transform: 'scaleX(-1)',
-              pointerEvents: 'none',
-            }}
-          />
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '0.85rem',
+          marginBottom: '0.35rem',
+        }}
+      >
+        <GoldenDiyaAccent size={36} />
+        <h2
+          lang="mr"
+          className="hero-marathi-title"
+          style={{ fontSize: '2.65rem' }}
+        >
+          {residenceMarathi}
+        </h2>
+        <GoldenDiyaAccent size={36} />
+      </div>
 
-          <RoyalPalaceArchCrown />
+      <p
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: '0.96rem',
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          color: 'var(--metallic-gold)',
+          margin: '0 0 0.4rem',
+        }}
+      >
+        {familyLine}
+      </p>
 
-          <div
-            aria-hidden="true"
-            style={{
-              maxWidth: '520px',
-              margin: '0 auto 0.65rem',
-              opacity: 0.9,
-            }}
-          >
-            <HangingPearlGarland />
-          </div>
+      <GoldPearlDivider compact />
+      <p className="closing-message">{message}</p>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '1rem',
-              marginBottom: '0.4rem',
-            }}
-          >
-            <GoldenDiyaAccent size={42} />
-            <h2
-              lang="mr"
-              className="hero-marathi-title"
-              style={{ fontSize: 'clamp(2.5rem, 7.5vw, 3.8rem)' }}
-            >
-              {residenceMarathi}
-            </h2>
-            <GoldenDiyaAccent size={42} />
-          </div>
+      <button
+        type="button"
+        className="btn-royal-secondary"
+        onClick={onReplayOpening}
+        style={{ maxWidth: '220px', margin: '0 auto' }}
+      >
+        <RotateCcw size={14} />
+        <span>{replayLabel}</span>
+      </button>
 
-          <p
+      <div className="footer-bar">
+        <p style={{ margin: '0 0 0.3rem' }}>
+          {footerCreditPrefix}{' '}
+          <span
             style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.05rem',
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
               color: 'var(--metallic-gold)',
-              margin: '0 0 0.5rem',
+              fontWeight: 600,
             }}
           >
-            {familyLine}
-          </p>
-
-          <GoldPearlDivider />
-          <p className="closing-message">{message}</p>
-
-          <button
-            type="button"
-            className="btn-royal-secondary"
-            onClick={onReplayOpening}
-          >
-            <RotateCcw size={14} />
-            <span>{replayLabel}</span>
-          </button>
-        </div>
-
-        <div className="footer-bar">
-          <p style={{ margin: '0 0 0.35rem' }}>
-            {footerCreditPrefix}{' '}
-            <span
-              style={{
-                color: 'var(--metallic-gold)',
-                fontWeight: 600,
-              }}
-            >
-              {footerAuthorName}
-            </span>
-          </p>
-          <p style={{ margin: 0, fontSize: '0.76rem', opacity: 0.85 }}>
-            {footerSubtext}
-          </p>
-        </div>
+            {footerAuthorName}
+          </span>
+        </p>
+        <p style={{ margin: 0, fontSize: '0.74rem', opacity: 0.85 }}>
+          {footerSubtext}
+        </p>
       </div>
     </footer>
   );

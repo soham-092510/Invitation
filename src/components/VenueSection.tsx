@@ -1,12 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, ExternalLink, MapPin } from 'lucide-react';
 import { copyTextToClipboard, getGoogleMapsUrl } from '../utils/maps';
-import {
-  GoldPearlDivider,
-  PalaceLanternIcon,
-  PalaceMandalaCorner,
-} from './RoyalOrnaments';
-import { IvoryRoseArrangement } from './FloralAssets';
+import { GoldPearlDivider } from './RoyalOrnaments';
 import { useScrollReveal } from '../utils/useScrollReveal';
 
 interface VenueSectionProps {
@@ -51,59 +46,6 @@ export const VenueSection: React.FC<VenueSectionProps> = ({
       }`}
     >
       <div className="venue-pavilion">
-        <PalaceMandalaCorner position="top-left" size={74} />
-        <PalaceMandalaCorner position="top-right" size={74} />
-
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: '0px',
-            left: '28px',
-            pointerEvents: 'none',
-          }}
-          className="animate-sway-gentle"
-        >
-          <PalaceLanternIcon size={34} />
-        </div>
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: '0px',
-            right: '28px',
-            pointerEvents: 'none',
-          }}
-          className="animate-sway-slow-alt"
-        >
-          <PalaceLanternIcon size={34} />
-        </div>
-
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-gentle"
-          style={{
-            position: 'absolute',
-            bottom: '-12px',
-            left: '-10px',
-            width: '96px',
-            transform: 'scaleY(-1)',
-            pointerEvents: 'none',
-          }}
-        />
-        <IvoryRoseArrangement
-          variant="corner-bloom"
-          className="animate-sway-slow-alt"
-          style={{
-            position: 'absolute',
-            bottom: '-12px',
-            right: '-10px',
-            width: '96px',
-            transform: 'scale(-1, -1)',
-            pointerEvents: 'none',
-          }}
-        />
-
         <p className="section-eyebrow">Palace Entrance &amp; Directions</p>
         <h2 className="section-heading">{heading}</h2>
         <GoldPearlDivider compact />
