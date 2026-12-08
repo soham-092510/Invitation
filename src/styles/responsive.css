@@ -152,7 +152,7 @@
   }
 
   .door-floral {
-    width: 162px;
+    width: clamp(168px, 44vw, 195px);
   }
 
   .opening-door-title {
