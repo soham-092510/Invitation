@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CameoFoliageHalo, EmbossedDoorFloral } from './FloralAssets';
+import { GoldenDiyaAccent } from './RoyalOrnaments';
 
 interface OpeningScreenProps {
   residenceMarathi: string;
@@ -12,11 +13,10 @@ interface OpeningScreenProps {
 }
 
 /**
- * Phone-Perspective Ivory Double Palace Doors (100% faithful to Image 1 structure):
- * - Symmetrical sculpted ivory doors meeting at a crisp vertical center groove
- * - Richly embossed 3D white/cream roses & antique-gold foliage at all 4 corners
- * - Centered oval ivory-and-gold cameo medallion ("Tap to Open") with leaf halo
- * - Subtle clean RamShev / Housewarming header tucked cleanly above center
+ * Ivory & Antique Gold Double Palace Doors Opening Screen:
+ * - Housewarming Invitation on a clean single line
+ * - Separate, designful Marathi "रामशेव" centerpiece with golden diyas & filigree
+ * - Centered oval ivory-and-gold cameo medallion ("Tap to Open") over the door seam
  */
 export const OpeningScreen: React.FC<OpeningScreenProps> = ({
   residenceMarathi,
@@ -78,88 +78,92 @@ export const OpeningScreen: React.FC<OpeningScreenProps> = ({
       aria-modal="true"
       aria-label="Housewarming Invitation Cover"
     >
-      {/* Phone-Perspective Door Viewport */}
-      <div className="opening-phone-frame">
-        {/* Left & Right Sculpted Ivory Doors */}
-        <div className="palace-door palace-door--left" aria-hidden="true">
-          <div className="palace-door-seam palace-door-seam--left" />
-          <EmbossedDoorFloral
-            corner="top-left"
-            className="door-floral door-floral--tl animate-sway-gentle"
-          />
-          <EmbossedDoorFloral
-            corner="bottom-left"
-            className="door-floral door-floral--bl animate-sway-slow"
-          />
-        </div>
+      {/* Left & Right Sculpted Ivory Palace Doors */}
+      <div className="palace-door palace-door--left" aria-hidden="true">
+        <div className="palace-door-seam palace-door-seam--left" />
+        <EmbossedDoorFloral
+          corner="top-left"
+          className="door-floral door-floral--tl animate-sway-gentle"
+        />
+        <EmbossedDoorFloral
+          corner="bottom-left"
+          className="door-floral door-floral--bl animate-sway-slow"
+        />
+      </div>
 
-        <div className="palace-door palace-door--right" aria-hidden="true">
-          <div className="palace-door-seam palace-door-seam--right" />
-          <EmbossedDoorFloral
-            corner="top-right"
-            className="door-floral door-floral--tr animate-sway-slow-alt"
-          />
-          <EmbossedDoorFloral
-            corner="bottom-right"
-            className="door-floral door-floral--br animate-sway-gentle"
-          />
-        </div>
+      <div className="palace-door palace-door--right" aria-hidden="true">
+        <div className="palace-door-seam palace-door-seam--right" />
+        <EmbossedDoorFloral
+          corner="top-right"
+          className="door-floral door-floral--tr animate-sway-slow-alt"
+        />
+        <EmbossedDoorFloral
+          corner="bottom-right"
+          className="door-floral door-floral--br animate-sway-gentle"
+        />
+      </div>
 
-        {/* Centered Vertical Stage */}
-        <div className="opening-door-stage">
-          <div className="opening-door-header">
-            <h2 className="opening-door-title">{title}</h2>
-            <p className="opening-door-subtitle">{subtitle}</p>
+      {/* Centered Vertical Stage preventing overlap on any screen */}
+      <div className="opening-door-stage">
+        <div className="opening-door-header">
+          <h2 className="opening-door-title">{title}</h2>
+          <p className="opening-door-subtitle">{subtitle}</p>
+
+          <div className="opening-marathi-crest">
+            <span className="opening-marathi-wing" aria-hidden="true" />
+            <GoldenDiyaAccent size={28} />
             <div className="opening-marathi-name" lang="mr">
               {residenceMarathi}
             </div>
+            <GoldenDiyaAccent size={28} />
+            <span className="opening-marathi-wing opening-marathi-wing--right" aria-hidden="true" />
           </div>
+        </div>
 
-          {/* Centered Oval Cameo Medallion ("Tap to Open") */}
-          <div className="cameo-center-wrap">
-            <CameoFoliageHalo className="cameo-foliage-halo" />
+        {/* Centered Oval Cameo Medallion ("Tap to Open") */}
+        <div className="cameo-center-wrap">
+          <CameoFoliageHalo className="cameo-foliage-halo" />
 
-            <button
-              type="button"
-              className="cameo-oval-btn"
-              onClick={handleTriggerOpen}
-              disabled={!assetsReady}
-              aria-label={assetsReady ? tapPrompt : loadingLabel}
-            >
-              <span className="cameo-inner-ring">
-                <svg width="40" height="18" viewBox="0 0 40 18" fill="none" aria-hidden="true">
-                  <path
-                    d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
-                    stroke="#b08d45"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
-                </svg>
+          <button
+            type="button"
+            className="cameo-oval-btn"
+            onClick={handleTriggerOpen}
+            disabled={!assetsReady}
+            aria-label={assetsReady ? tapPrompt : loadingLabel}
+          >
+            <span className="cameo-inner-ring">
+              <svg width="40" height="18" viewBox="0 0 40 18" fill="none" aria-hidden="true">
+                <path
+                  d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
+                  stroke="#b08d45"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
+              </svg>
 
-                <span className="cameo-tap-text">
-                  {assetsReady ? 'Tap to\nOpen' : 'Loading…'}
-                </span>
-
-                <svg
-                  width="40"
-                  height="18"
-                  viewBox="0 0 40 18"
-                  fill="none"
-                  aria-hidden="true"
-                  style={{ transform: 'scaleY(-1)' }}
-                >
-                  <path
-                    d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
-                    stroke="#b08d45"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
-                </svg>
+              <span className="cameo-tap-text">
+                {assetsReady ? 'Tap to\nOpen' : 'Loading…'}
               </span>
-            </button>
-          </div>
+
+              <svg
+                width="40"
+                height="18"
+                viewBox="0 0 40 18"
+                fill="none"
+                aria-hidden="true"
+                style={{ transform: 'scaleY(-1)' }}
+              >
+                <path
+                  d="M20 14C20 8 24 4 30 3M20 14C20 8 16 4 10 3M20 15V2"
+                  stroke="#b08d45"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="20" cy="2.5" r="1.8" fill="#c6a15b" />
+              </svg>
+            </span>
+          </button>
         </div>
       </div>
     </div>

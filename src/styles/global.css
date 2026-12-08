@@ -8,9 +8,10 @@
   --ink-primary: #2c2317;
   --ink-secondary: #544530;
   --ink-muted: #7c6b51;
-  --border-gold: rgba(198, 161, 91, 0.45);
-  --border-gold-strong: rgba(176, 141, 69, 0.78);
-  --gold-shadow: 0 22px 54px -20px rgba(176, 141, 69, 0.22);
+  --border-gold: rgba(198, 161, 91, 0.42);
+  --border-gold-strong: rgba(176, 141, 69, 0.72);
+  --gold-shadow: 0 28px 68px -24px rgba(176, 141, 69, 0.2),
+    0 10px 26px -12px rgba(198, 161, 91, 0.16);
   --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-marathi: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', Georgia,
@@ -36,7 +37,14 @@ body {
   padding: 0;
   font-family: var(--font-sans);
   color: var(--ink-primary);
-  background: radial-gradient(circle at 50% 25%, #fcf7ed 0%, #efe4d0 100%);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fffcf7 30%,
+    #faf4e8 58%,
+    #fffcf7 82%,
+    #ffffff 100%
+  );
   min-height: 100dvh;
   overflow-x: hidden;
   line-height: 1.65;
@@ -68,63 +76,51 @@ svg {
   border: 0;
 }
 
-/* Phone-Perspective Centered Invitation Shell */
+/* Main White & Antique Gold Palace Canvas with faint paper & jaali texture */
 .invitation-shell {
   position: relative;
   width: 100%;
-  max-width: 430px;
-  margin: 0 auto;
   min-height: 100dvh;
   overflow-x: clip;
-  background: linear-gradient(
-    180deg,
-    #fffdf9 0%,
-    #faf3e7 32%,
-    #fffdf9 66%,
-    #faf3e7 100%
-  );
-  box-shadow: 0 0 80px rgba(120, 94, 52, 0.18);
-}
-
-/* Continuous Single Antique-Gold Frame inside Phone Viewport (Image 2) */
-.continuous-gold-frame {
-  position: relative;
-  margin: 12px;
-  padding: 1.4rem 1.2rem 3.5rem;
-  border: 1.5px solid var(--antique-gold);
-  background: transparent;
-  z-index: 3;
-}
-
-.continuous-gold-frame::before {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(198, 161, 91, 0.36);
-  pointer-events: none;
-}
-
-/* Sunlit Leaf-Shadow Overlay across Warm Ivory Paper (Image 2) */
-.sunlit-shadow-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.45;
-  background-image: linear-gradient(
-      128deg,
-      transparent 14%,
-      rgba(206, 179, 132, 0.16) 24%,
-      transparent 35%,
-      rgba(206, 179, 132, 0.12) 48%,
-      transparent 60%,
-      rgba(206, 179, 132, 0.15) 74%,
-      transparent 86%
+  background-color: var(--pure-white);
+  background-image: radial-gradient(
+      ellipse 78% 46% at 50% 8%,
+      rgba(255, 255, 255, 0.96) 0%,
+      transparent 70%
     ),
     radial-gradient(
-      circle at 80% 18%,
-      rgba(255, 255, 255, 0.55) 0%,
-      transparent 48%
+      circle at 12% 20%,
+      rgba(245, 235, 212, 0.55) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 88% 36%,
+      rgba(232, 213, 163, 0.34) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 15% 68%,
+      rgba(245, 235, 212, 0.5) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 86% 88%,
+      rgba(232, 213, 163, 0.35) 0%,
+      transparent 44%
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(198, 161, 91, 0.025) 0px,
+      rgba(198, 161, 91, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(198, 161, 91, 0.025) 0px,
+      rgba(198, 161, 91, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
     );
 }
 
@@ -149,66 +145,156 @@ svg {
 }
 
 .invitation-main--palace-entering {
-  transform: scale(1.015);
+  transform: scale(1.018);
 }
 
+/* Particle Canvas & Perimeter Floral World */
 .particle-canvas-layer {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 6;
+  z-index: 2;
   pointer-events: none;
 }
 
-/* Overlapping Botanical Border Flowers (Image 2) */
-.phone-border-florals {
-  position: absolute;
+.palace-floral-world {
+  position: fixed;
   inset: 0;
-  z-index: 4;
+  z-index: 2;
   pointer-events: none;
   overflow: hidden;
 }
 
-.phone-floral {
+.floral-top-garland {
   position: absolute;
-  width: 122px;
-  opacity: 0.95;
-}
-
-.phone-floral--tl {
   top: -6px;
-  left: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 720px);
+  opacity: 0.94;
 }
 
-.phone-floral--tr {
-  top: -6px;
-  right: -8px;
+.floral-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: clamp(120px, 16vw, 240px);
+  pointer-events: none;
 }
 
-.phone-floral--ml {
-  top: 38%;
-  left: -14px;
-  width: 108px;
+.floral-rail--left {
+  left: -18px;
 }
 
-.phone-floral--mr {
-  top: 44%;
-  right: -14px;
-  width: 108px;
+.floral-rail--right {
+  right: -18px;
 }
 
-.phone-floral--bl {
-  bottom: 12px;
-  left: -10px;
+.floral-rail--mist {
+  opacity: 0.44;
+  filter: blur(1.2px);
 }
 
-.phone-floral--br {
-  bottom: 12px;
-  right: -10px;
+.floral-slot {
+  position: absolute;
+  width: 100%;
 }
 
-/* Opening Double Palace Doors in Phone Perspective (Image 1) */
+.floral-slot--top {
+  top: 4%;
+}
+
+.floral-slot--mid {
+  top: 41%;
+  width: 82%;
+}
+
+.floral-slot--low {
+  bottom: 2%;
+}
+
+.floral-rail--right .floral-slot--mid {
+  right: 0;
+}
+
+/* Section Rhythm & Flowing Connectors */
+.section-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 4rem 1.35rem;
+}
+
+.section-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  margin: -1.45rem auto;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 4.2vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  text-align: center;
+  margin: 0 0 0.65rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--metallic-gold);
+  text-align: center;
+  margin: 0 0 0.55rem;
+}
+
+.pearl-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    #ffffff 0%,
+    #fffcf7 50%,
+    #e8d5a3 88%,
+    #c6a15b 100%
+  );
+  box-shadow: 0 1px 4px rgba(176, 141, 69, 0.3);
+}
+
+/* Diagonal Sunlit Botanical Shadow Overlay (inspired by Image 2) */
+.sunlit-shadow-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image: linear-gradient(
+      126deg,
+      transparent 16%,
+      rgba(216, 192, 145, 0.14) 24%,
+      transparent 34%,
+      rgba(216, 192, 145, 0.1) 46%,
+      transparent 58%,
+      rgba(216, 192, 145, 0.12) 72%,
+      transparent 84%
+    );
+}
+
+/* Preserved Structure -> Ivory Double Palace Doors + Oval Cameo (Image 1) */
 .opening-overlay {
   position: fixed;
   inset: 0;
@@ -216,7 +302,9 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(246, 238, 224, 0.96);
+  overflow: hidden;
+  perspective: 1400px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #faf3e5 100%);
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -231,18 +319,6 @@ svg {
   pointer-events: none;
 }
 
-.opening-phone-frame {
-  position: relative;
-  width: min(100vw, 430px);
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  perspective: 1400px;
-  box-shadow: 0 0 80px rgba(120, 94, 52, 0.25);
-}
-
 .palace-door {
   position: absolute;
   top: 0;
@@ -250,11 +326,11 @@ svg {
   width: 50%;
   overflow: hidden;
   background: radial-gradient(
-    circle at 50% 48%,
-    #faf3e7 0%,
-    #f3e8d5 62%,
-    #e8d8be 100%
-  );
+      circle at 50% 46%,
+      #ffffff 0%,
+      #fcf8ef 52%,
+      #f2e6cf 100%
+    );
   transition: transform 1.25s cubic-bezier(0.74, 0, 0.24, 1),
     opacity 1.1s ease;
   z-index: 1;
@@ -263,19 +339,20 @@ svg {
 .palace-door--left {
   left: 0;
   transform-origin: left center;
+  box-shadow: inset -12px 0 28px rgba(176, 141, 69, 0.14);
 }
 
 .palace-door--right {
   right: 0;
   transform-origin: right center;
+  box-shadow: inset 12px 0 28px rgba(176, 141, 69, 0.14);
 }
 
-/* Crisp center beveled vertical door seam */
 .palace-door-seam {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 5px;
+  width: 6px;
 }
 
 .palace-door-seam--left {
@@ -283,8 +360,8 @@ svg {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(182, 152, 102, 0.4) 55%,
-    rgba(116, 90, 48, 0.72) 100%
+    rgba(198, 161, 91, 0.45) 55%,
+    rgba(140, 108, 48, 0.65) 100%
   );
 }
 
@@ -292,44 +369,44 @@ svg {
   left: 0;
   background: linear-gradient(
     90deg,
-    rgba(116, 90, 48, 0.72) 0%,
-    rgba(182, 152, 102, 0.4) 45%,
+    rgba(140, 108, 48, 0.65) 0%,
+    rgba(198, 161, 91, 0.45) 45%,
     transparent 100%
   );
 }
 
 .opening-overlay--opening .palace-door--left {
-  transform: translateX(-102%) rotateY(-20deg);
+  transform: translateX(-102%) rotateY(-18deg);
 }
 
 .opening-overlay--opening .palace-door--right {
-  transform: translateX(102%) rotateY(20deg);
+  transform: translateX(102%) rotateY(18deg);
 }
 
 .door-floral {
   position: absolute;
-  width: clamp(160px, 56%, 228px);
+  width: clamp(165px, 38vw, 310px);
   pointer-events: none;
 }
 
 .door-floral--tl {
-  top: -10px;
-  left: -12px;
+  top: -12px;
+  left: -14px;
 }
 
 .door-floral--tr {
-  top: -10px;
-  right: -12px;
+  top: -12px;
+  right: -14px;
 }
 
 .door-floral--bl {
-  bottom: -12px;
-  left: -12px;
+  bottom: -14px;
+  left: -14px;
 }
 
 .door-floral--br {
-  bottom: -12px;
-  right: -12px;
+  bottom: -14px;
+  right: -14px;
 }
 
 .opening-door-stage {
@@ -339,8 +416,9 @@ svg {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.85rem, 2.5vh, 1.5rem);
-  width: 92%;
+  gap: clamp(1.1rem, 3.2vh, 2rem);
+  width: min(94vw, 560px);
+  padding: 1rem 0.5rem;
 }
 
 .opening-door-header {
@@ -356,39 +434,67 @@ svg {
 
 .opening-door-title {
   font-family: var(--font-display);
-  font-size: 0.94rem;
+  font-size: clamp(1rem, 3.6vw, 1.48rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink-primary);
-  margin: 0 0 0.18rem;
+  margin: 0 0 0.25rem;
 }
 
 .opening-door-subtitle {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.08rem;
+  font-size: clamp(1.05rem, 3vw, 1.24rem);
   color: var(--ink-secondary);
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.7rem;
+}
+
+.opening-marathi-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.42rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 161, 91, 0.52);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(245, 235, 212, 0.78) 100%
+  );
+  box-shadow: 0 12px 30px -14px rgba(176, 141, 69, 0.38),
+    inset 0 0 16px rgba(255, 255, 255, 0.9);
+}
+
+.opening-marathi-wing {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c6a15b);
+}
+
+.opening-marathi-wing--right {
+  background: linear-gradient(90deg, #c6a15b, transparent);
 }
 
 .opening-marathi-name {
   font-family: var(--font-marathi);
-  font-size: 2.35rem;
+  font-size: clamp(2.1rem, 6.8vw, 3.1rem);
   font-weight: 600;
   line-height: 1.15;
+  padding: 0 0.15rem;
   background: linear-gradient(
     135deg,
     #8d6c2c 0%,
-    #c6a15b 42%,
-    #4b3a22 72%,
+    #c6a15b 40%,
+    #4b3a22 70%,
     #b08d45 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 8px rgba(198, 161, 91, 0.35));
+  filter: drop-shadow(0 2px 10px rgba(198, 161, 91, 0.3));
 }
 
 .cameo-center-wrap {
@@ -407,20 +513,20 @@ svg {
 
 .cameo-foliage-halo {
   position: absolute;
-  width: 225px;
-  height: 245px;
+  width: 245px;
+  height: 265px;
   pointer-events: none;
 }
 
 .cameo-oval-btn {
   position: relative;
-  width: 122px;
-  height: 162px;
+  width: 138px;
+  height: 178px;
   border-radius: 50%;
-  padding: 6px;
+  padding: 7px;
   border: 2px solid #c6a15b;
-  background: linear-gradient(145deg, #ffffff 0%, #f5ebd4 50%, #cbb076 100%);
-  box-shadow: 0 16px 36px -10px rgba(120, 94, 52, 0.45),
+  background: linear-gradient(145deg, #ffffff 0%, #f5ebd4 48%, #d2b475 100%);
+  box-shadow: 0 18px 40px -10px rgba(140, 108, 48, 0.42),
     inset 0 2px 6px rgba(255, 255, 255, 0.95);
   cursor: pointer;
   transition: transform 0.32s ease, box-shadow 0.32s ease;
@@ -428,6 +534,7 @@ svg {
 
 .cameo-oval-btn:hover:not(:disabled) {
   transform: scale(1.04);
+  box-shadow: 0 24px 50px -10px rgba(140, 108, 48, 0.55);
 }
 
 .cameo-oval-btn:focus-visible {
@@ -440,19 +547,19 @@ svg {
   height: 100%;
   border-radius: 50%;
   border: 1.2px solid rgba(176, 141, 69, 0.68);
-  background: radial-gradient(circle at 38% 30%, #ffffff 0%, #f9f1e2 68%, #ebdcb9 100%);
+  background: radial-gradient(circle at 38% 30%, #ffffff 0%, #fffcf7 68%, #f2e5cb 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 0.95rem 0.65rem;
+  padding: 1rem 0.75rem;
   box-shadow: inset 0 2px 10px rgba(198, 161, 91, 0.22);
 }
 
 .cameo-tap-text {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.48rem;
+  font-size: 1.55rem;
   font-weight: 600;
   line-height: 1.12;
   color: var(--ink-primary);
@@ -460,194 +567,230 @@ svg {
   text-align: center;
 }
 
-/* Section Rhythm inside Continuous Phone Frame */
-.section-wrap {
-  position: relative;
-  width: 100%;
-  padding: 2.35rem 0.75rem;
-}
-
-.section-connector {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25rem 0;
-  pointer-events: none;
-}
-
-.section-heading {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--metallic-gold);
-  text-align: center;
-  margin: 0 0 0.45rem;
-}
-
-.section-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--metallic-gold);
-  text-align: center;
-  margin: 0 0 0.45rem;
-}
-
-.pearl-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 32% 30%,
-    #ffffff 0%,
-    #fffcf7 50%,
-    #e8d5a3 88%,
-    #c6a15b 100%
-  );
-  box-shadow: 0 1px 4px rgba(176, 141, 69, 0.3);
-}
-
-/* 1. Hero Section inside Phone Frame */
+/* 1. Hero Palace Archway — Pure White & Antique Gold */
 .hero-section {
   position: relative;
-  min-height: 78dvh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2.25rem 0.65rem 1.75rem;
+  padding: 5.25rem 1.25rem 3.5rem;
 }
 
 .hero-arch-card {
   position: relative;
-  width: 100%;
-  padding: 1.5rem 0.65rem 1rem;
+  width: min(100%, 640px);
+  padding: 4.35rem 2.4rem 3.35rem;
+  border-radius: 310px 310px 34px 34px;
+  background: radial-gradient(
+      circle at 50% 26%,
+      #ffffff 0%,
+      #fffcf7 58%,
+      rgba(245, 235, 212, 0.72) 100%
+    );
+  border: 1.5px solid var(--border-gold-strong);
+  box-shadow: var(--gold-shadow),
+    inset 0 0 56px rgba(245, 235, 212, 0.55);
+}
+
+.hero-arch-card::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 296px 296px 24px 24px;
+  border: 1px solid rgba(198, 161, 91, 0.5);
+  pointer-events: none;
+}
+
+.hero-arch-card::after {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border-radius: 284px 284px 16px 16px;
+  border: 1px dashed rgba(198, 161, 91, 0.36);
+  pointer-events: none;
 }
 
 .hero-eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--metallic-gold);
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.75rem;
 }
 
 .hero-lead {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: clamp(1.18rem, 3vw, 1.44rem);
   color: var(--ink-secondary);
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.35rem;
 }
 
+/* Engraved Marathi Focal Point: रामशेव with soft golden aura */
 .hero-marathi-crest {
   position: relative;
   display: inline-block;
-  margin: 0.25rem auto;
-  padding: 0.2rem 1.2rem;
+  margin: 0.35rem auto 0.3rem;
+  padding: 0.45rem 1.8rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 235, 212, 0.65) 0%,
+    rgba(255, 255, 255, 0) 72%
+  );
 }
 
 .hero-marathi-title {
   font-family: var(--font-marathi);
-  font-size: 3.35rem;
+  font-size: clamp(3.15rem, 9.6vw, 4.9rem);
   font-weight: 600;
   line-height: 1.18;
+  letter-spacing: 0.04em;
   margin: 0;
   background: linear-gradient(
     135deg,
     #8d6c2c 0%,
-    #c6a15b 40%,
-    #4b3a22 72%,
+    #c6a15b 38%,
+    #4b3a22 68%,
     #b08d45 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 3px 12px rgba(198, 161, 91, 0.26));
+  filter: drop-shadow(0 3px 14px rgba(198, 161, 91, 0.28));
 }
 
 .hero-residence {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: clamp(1.3rem, 3.6vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.25;
   letter-spacing: 0.1em;
   color: var(--ink-primary);
-  margin: 0.15rem 0 0.9rem;
+  margin: 0.15rem 0 1.1rem;
 }
 
 .hero-blessing {
+  max-width: 46ch;
   margin: 0 auto;
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.25rem;
+  font-size: clamp(1.14rem, 2.8vw, 1.34rem);
   line-height: 1.75;
-  color: var(--ink-primary);
+  color: var(--ink-secondary);
 }
 
 .scroll-cue-btn {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.58rem 1.3rem;
+  gap: 0.45rem;
+  padding: 0.68rem 1.5rem;
   border-radius: 999px;
   border: 1px solid var(--border-gold-strong);
   background: linear-gradient(135deg, #ffffff 0%, #f5ebd4 100%);
   color: var(--ink-primary);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
+  box-shadow: 0 10px 28px -12px rgba(176, 141, 69, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* 2. Opening Invitation (Open Editorial Text like Image 2) */
+.scroll-cue-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -12px rgba(176, 141, 69, 0.48);
+}
+
+/* 2. Opening Invitation — Royal Unfurled Ivory & Gold Silk Scroll */
 .royal-scroll-composition {
   position: relative;
-  padding: 1.25rem 0.75rem;
-  text-align: center;
+  padding: 3.35rem 2.35rem;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fffcf7 50%,
+    #f9f3e5 100%
+  );
+  border-top: 2px solid var(--antique-gold);
+  border-bottom: 2px solid var(--antique-gold);
+  border-left: 1px solid rgba(198, 161, 91, 0.32);
+  border-right: 1px solid rgba(198, 161, 91, 0.32);
+  border-radius: 8px;
+  box-shadow: var(--gold-shadow), inset 0 0 42px rgba(245, 235, 212, 0.42);
+}
+
+.royal-scroll-finial {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #b08d45 0%,
+    #e8d5a3 28%,
+    #ffffff 50%,
+    #e8d5a3 72%,
+    #b08d45 100%
+  );
+  box-shadow: 0 3px 12px rgba(176, 141, 69, 0.22);
+}
+
+.royal-scroll-finial--top {
+  top: -7px;
+}
+
+.royal-scroll-finial--bottom {
+  bottom: -7px;
 }
 
 .invitation-message-text {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.32rem;
+  font-size: clamp(1.22rem, 3.1vw, 1.52rem);
   line-height: 1.85;
-  color: var(--ink-primary);
+  color: var(--ink-secondary);
   text-align: center;
-  margin: 0.85rem auto 0;
+  max-width: 44ch;
+  margin: 1rem auto 0;
 }
 
-/* 3. Scratch Reveal — Sparkling Golden Heart (Image 3) */
+/* 3. Scratch Reveal — Sparkling Golden Heart Seal (Image 3) */
 .scratch-sanctuary {
   position: relative;
-  padding: 1.25rem 0.5rem;
+  padding: 2.85rem 1.85rem;
+  border-radius: 190px 190px 32px 32px;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #ffffff 0%,
+    #fffcf7 65%,
+    rgba(245, 235, 212, 0.72) 100%
+  );
+  border: 1.2px solid var(--border-gold-strong);
+  box-shadow: var(--gold-shadow);
   text-align: center;
 }
 
 .scratch-heading-cursive {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 2.15rem;
+  font-size: clamp(2rem, 5.5vw, 2.75rem);
   font-weight: 600;
   color: var(--metallic-gold);
-  margin: 0.2rem 0 0.4rem;
+  margin: 0.2rem 0 0.45rem;
 }
 
 .scratch-heart-stage {
   position: relative;
-  width: 268px;
-  height: 248px;
-  margin: 1.15rem auto 0;
+  width: min(100%, 300px);
+  height: 278px;
+  margin: 1.35rem auto 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -656,15 +799,15 @@ svg {
 .scratch-heart-underlay {
   position: relative;
   z-index: 1;
-  width: 244px;
-  height: 224px;
-  padding: 1.4rem 1rem 0.9rem;
+  width: 260px;
+  height: 240px;
+  padding: 1.6rem 1.15rem 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 0.2rem;
+  gap: 0.22rem;
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 46%,
@@ -672,27 +815,28 @@ svg {
     #fffcf7 68%,
     rgba(245, 235, 212, 0.75) 100%
   );
-  box-shadow: 0 12px 30px -14px rgba(176, 141, 69, 0.28);
+  box-shadow: 0 14px 36px -14px rgba(176, 141, 69, 0.28);
 }
 
 .scratch-badge {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.22rem;
+  font-size: 1.25rem;
   color: var(--metallic-gold);
 }
 
 .scratch-date {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.24rem;
   font-weight: 600;
   color: var(--ink-primary);
+  letter-spacing: 0.03em;
   line-height: 1.25;
   margin: 0.15rem 0;
 }
 
 .scratch-meta {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink-secondary);
   letter-spacing: 0.08em;
@@ -700,7 +844,7 @@ svg {
 }
 
 .scratch-save-below {
-  margin-top: 1.15rem;
+  margin-top: 1.25rem;
   display: flex;
   justify-content: center;
 }
@@ -708,18 +852,24 @@ svg {
 .scratch-save-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.68rem 1.6rem;
+  gap: 0.5rem;
+  padding: 0.72rem 1.75rem;
   border-radius: 999px;
   border: 1px solid var(--metallic-gold);
   background: linear-gradient(135deg, #d2b274 0%, #b08d45 100%);
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 10px 24px -10px rgba(176, 141, 69, 0.45);
+  box-shadow: 0 12px 26px -12px rgba(176, 141, 69, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.scratch-save-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(176, 141, 69, 0.56);
 }
 
 .scratch-canvas {
@@ -730,7 +880,7 @@ svg {
   height: 100%;
   touch-action: none;
   cursor: crosshair;
-  filter: drop-shadow(0 14px 26px rgba(176, 141, 69, 0.3));
+  filter: drop-shadow(0 16px 28px rgba(176, 141, 69, 0.28));
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
@@ -741,12 +891,12 @@ svg {
 }
 
 .scratch-hint-row {
-  margin-top: 0.85rem;
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8rem;
+  gap: 0.5rem;
+  font-size: 0.85rem;
   color: var(--ink-muted);
   text-align: center;
 }
@@ -755,33 +905,49 @@ svg {
   background: transparent;
   border: none;
   color: var(--metallic-gold);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
-  padding: 0.2rem 0.5rem;
+  padding: 0.25rem 0.5rem;
 }
 
-/* 4. Countdown — 4 Arched Niches inside Phone Frame */
+/* 4. Dual Countdown — Arched White & Gold Pavilion Niches */
 .countdown-pavilion {
   position: relative;
-  padding: 1rem 0.25rem;
+  padding: 2.5rem 1.25rem;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 252, 247, 0.92));
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--gold-shadow);
+}
+
+.countdown-day-block {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px dashed rgba(198, 161, 91, 0.38);
+}
+
+.countdown-day-block:first-of-type {
+  margin-top: 1.25rem;
+  padding-top: 0;
+  border-top: none;
 }
 
 .countdown-day-title {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--ink-primary);
   text-align: center;
-  margin: 0.6rem 0 0.15rem;
+  margin: 0 0 0.2rem;
 }
 
 .countdown-day-sub {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.04rem;
+  font-size: 1.05rem;
   color: var(--metallic-gold);
   text-align: center;
   margin: 0 0 1rem;
@@ -790,31 +956,37 @@ svg {
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.9rem;
 }
 
 .countdown-niche {
   position: relative;
-  padding: 1.1rem 0.25rem 0.9rem;
-  border-radius: 70px 70px 14px 14px;
+  padding: 1.45rem 0.6rem 1.2rem;
+  border-radius: 90px 90px 16px 16px;
   border: 1px solid var(--border-gold-strong);
-  background: linear-gradient(180deg, #ffffff 0%, #fffcf7 55%, #f5ebd4 100%);
-  box-shadow: 0 12px 24px -14px rgba(176, 141, 69, 0.24);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fffcf7 55%,
+    #f5ebd4 100%
+  );
+  box-shadow: 0 16px 32px -18px rgba(176, 141, 69, 0.25),
+    inset 0 0 22px rgba(255, 255, 255, 0.95);
   text-align: center;
 }
 
 .countdown-niche::before {
   content: '';
   position: absolute;
-  inset: 5px;
-  border-radius: 65px 65px 9px 9px;
+  inset: 6px;
+  border-radius: 84px 84px 10px 10px;
   border: 1px solid rgba(198, 161, 91, 0.34);
   pointer-events: none;
 }
 
 .countdown-value {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: clamp(1.85rem, 5vw, 2.65rem);
   font-weight: 600;
   line-height: 1.1;
   color: var(--metallic-gold);
@@ -822,47 +994,55 @@ svg {
 }
 
 .countdown-label {
-  margin-top: 0.35rem;
-  font-size: 0.62rem;
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
 
-/* 5. Program Timeline — Vertical Phone Procession */
+/* 5. Program Timeline — Royal Gold Vertical Procession */
 .timeline-sanctuary {
   position: relative;
-  padding: 1rem 0.45rem;
+  padding: 2.75rem 1.35rem;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffcf7 65%, #f8f1e2 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--gold-shadow);
 }
 
 .timeline-date-banner {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  margin: 0.4rem auto 1.65rem;
-  padding: 0.45rem 1.25rem;
+  gap: 0.55rem;
+  margin: 0.5rem auto 2.35rem;
+  padding: 0.55rem 1.55rem;
   border-radius: 999px;
   border: 1px solid var(--border-gold-strong);
   background: #ffffff;
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--ink-primary);
+  box-shadow: 0 8px 24px -12px rgba(176, 141, 69, 0.22);
 }
 
 .timeline-editorial {
   position: relative;
-  padding-left: 2.35rem;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0.5rem 0;
 }
 
 .timeline-editorial::before {
   content: '';
   position: absolute;
-  left: 16px;
-  top: 6px;
-  bottom: 6px;
-  width: 1.5px;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
   background: linear-gradient(
     180deg,
     transparent 0%,
@@ -874,79 +1054,101 @@ svg {
 
 .timeline-row {
   position: relative;
-  margin-bottom: 1.35rem;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 2rem;
 }
 
 .timeline-row:last-child {
   margin-bottom: 0;
 }
 
+.timeline-row--right {
+  justify-content: flex-end;
+}
+
 .timeline-medallion {
   position: relative;
-  padding: 1.05rem 1.15rem;
-  border-radius: 18px;
+  width: calc(50% - 34px);
+  padding: 1.4rem 1.45rem;
+  border-radius: 26px 8px 26px 8px;
   border: 1px solid var(--border-gold-strong);
-  background: linear-gradient(145deg, #ffffff 0%, #fffcf7 65%, #f5ebd4 100%);
-  box-shadow: 0 12px 28px -16px rgba(176, 141, 69, 0.25);
+  background: linear-gradient(145deg, #ffffff 0%, #fffcf7 60%, #f5ebd4 100%);
+  box-shadow: 0 16px 36px -18px rgba(176, 141, 69, 0.24);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-row--right .timeline-medallion {
+  border-radius: 8px 26px 8px 26px;
+}
+
+.timeline-medallion:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 42px -18px rgba(176, 141, 69, 0.32);
 }
 
 .timeline-node {
   position: absolute;
-  left: -2.35rem;
+  left: 50%;
   top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ffffff, #f5ebd4 65%, #c6a15b);
-  border: 1.8px solid var(--antique-gold);
+  border: 2px solid var(--antique-gold);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--ink-primary);
+  box-shadow: 0 6px 16px rgba(176, 141, 69, 0.24);
   z-index: 2;
 }
 
 .timeline-time {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--metallic-gold);
 }
 
 .timeline-title {
   font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-size: 1.46rem;
   font-weight: 600;
   color: var(--ink-primary);
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
 }
 
 .timeline-subtitle {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--ink-secondary);
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
 }
 
-/* 6. Venue */
+/* 6. Venue — Royal Palace Pavilion */
 .venue-pavilion {
   position: relative;
-  padding: 1.25rem 0.45rem;
+  padding: 2.9rem 2rem;
+  border-radius: 32px;
+  border: 1.2px solid var(--border-gold-strong);
+  background: linear-gradient(165deg, #ffffff 0%, #fffcf7 60%, #f5ebd4 100%);
+  box-shadow: var(--gold-shadow);
 }
 
 .venue-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
-  margin-top: 1.1rem;
+  gap: 1.65rem;
+  margin-top: 1.5rem;
 }
 
 .venue-map-preview {
   position: relative;
-  height: 185px;
-  border-radius: 18px;
-  border: 1px solid var(--border-gold-strong);
+  height: 220px;
+  border-radius: 22px;
+  border: 1px solid var(--border-gold);
   overflow: hidden;
   background: linear-gradient(155deg, #fffcf7 0%, #ffffff 50%, #f5ebd4 100%);
   display: flex;
@@ -956,127 +1158,166 @@ svg {
 
 .venue-name {
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-size: 1.48rem;
   font-weight: 600;
   color: var(--ink-primary);
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.45rem;
   text-align: center;
 }
 
 .venue-address {
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   color: var(--ink-secondary);
   text-align: center;
-  margin: 0 auto 1.15rem;
+  max-width: 42ch;
+  margin: 0 auto 1.45rem;
 }
 
 .venue-actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
 }
 
 .btn-royal-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.82rem 1.4rem;
+  gap: 0.55rem;
+  padding: 0.88rem 1.7rem;
   border-radius: 999px;
   border: 1px solid var(--metallic-gold);
   background: linear-gradient(135deg, #c6a15b 0%, #b08d45 100%);
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 10px 24px -12px rgba(176, 141, 69, 0.48);
+  box-shadow: 0 10px 26px -12px rgba(176, 141, 69, 0.48);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-royal-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -10px rgba(176, 141, 69, 0.58);
+}
+
+.btn-royal-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .btn-royal-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.8rem 1.4rem;
+  gap: 0.55rem;
+  padding: 0.86rem 1.55rem;
   border-radius: 999px;
   border: 1px solid var(--border-gold-strong);
   background: #ffffff;
   color: var(--ink-primary);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* 7. Gifts */
+.btn-royal-secondary:hover {
+  background: #fffcf7;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(176, 141, 69, 0.3);
+}
+
+/* 7. Gifts — Open-Air Ivory & Gold Blessing Vignette */
 .gifts-vignette {
   position: relative;
   text-align: center;
-  padding: 1.25rem 0.5rem;
+  padding: 2.65rem 1.65rem;
+  border-radius: 28px;
+  border: 1px solid rgba(198, 161, 91, 0.35);
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fffcf7 100%);
+  box-shadow: 0 20px 50px -24px rgba(176, 141, 69, 0.18);
 }
 
 .gifts-emblem-ring {
-  width: 62px;
-  height: 62px;
-  margin: 0 auto 0.75rem;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 1rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1.5px solid var(--border-gold-strong);
   background: radial-gradient(circle at 35% 30%, #ffffff, #f5ebd4);
+  box-shadow: 0 14px 32px -14px rgba(176, 141, 69, 0.28);
 }
 
 .gifts-text {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.32rem;
+  font-size: clamp(1.3rem, 3.4vw, 1.62rem);
   color: var(--ink-secondary);
   text-align: center;
-  margin: 0.65rem auto 0;
+  margin: 0.85rem auto 0;
+  max-width: 34ch;
 }
 
-/* 8. RSVP */
+/* 8. RSVP — Royal White & Gold Guest Registry Card */
 .rsvp-ledger {
   position: relative;
-  padding: 1.25rem 0.45rem;
+  padding: 3rem 2.25rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fffcf7 65%, #f9f2e4 100%);
+  border: 1.2px solid var(--border-gold-strong);
+  border-radius: 28px 28px 12px 12px;
+  box-shadow: var(--gold-shadow);
+}
+
+.rsvp-ledger::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(198, 161, 91, 0.3);
+  border-radius: 20px 20px 6px 6px;
+  pointer-events: none;
 }
 
 .rsvp-form {
-  margin: 1.35rem auto 0;
+  max-width: 520px;
+  margin: 1.75rem auto 0;
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
+  gap: 1.25rem;
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
 .form-label {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--ink-primary);
 }
 
 .form-input,
 .form-textarea {
   width: 100%;
-  padding: 0.8rem 0.95rem;
+  padding: 0.88rem 1rem;
   border-radius: 12px;
-  border: 1px solid rgba(198, 161, 91, 0.55);
+  border: 1px solid rgba(198, 161, 91, 0.52);
   background: #ffffff;
   color: var(--ink-primary);
-  font-size: 0.94rem;
+  font-size: 0.96rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-input:focus,
@@ -1091,117 +1332,172 @@ svg {
 }
 
 .form-error {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: #a3323b;
   margin: 0;
 }
 
 .attendance-options {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 .attendance-pill {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.8rem 0.85rem;
-  border-radius: 12px;
+  gap: 0.5rem;
+  padding: 0.88rem 0.9rem;
+  border-radius: 14px;
   border: 1px solid rgba(198, 161, 91, 0.5);
   background: #ffffff;
   color: var(--ink-secondary);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+  text-align: center;
+  transition: all 0.22s ease;
+}
+
+.attendance-pill:hover {
+  border-color: var(--metallic-gold);
+  background: #fffcf7;
 }
 
 .attendance-pill--selected {
   border-color: var(--metallic-gold);
   background: linear-gradient(135deg, #c6a15b 0%, #b08d45 100%);
   color: #ffffff;
+  box-shadow: 0 10px 22px -12px rgba(176, 141, 69, 0.52);
 }
 
 .rsvp-success-box {
-  padding: 1.25rem;
-  border-radius: 16px;
+  padding: 1.5rem;
+  border-radius: 18px;
   border: 1px solid var(--border-gold-strong);
-  background: #ffffff;
+  background: linear-gradient(145deg, #ffffff, #fffcf7);
   text-align: center;
 }
 
-/* 9. Closing */
+/* 9. Closing — Grand White & Gold Palace Finale */
 .closing-section {
   position: relative;
-  padding: 1.75rem 0.5rem 2.75rem;
+  padding: 4.5rem 1.25rem 4rem;
   text-align: center;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(245, 235, 212, 0.38) 50%,
+    rgba(232, 213, 163, 0.25) 100%
+  );
+}
+
+.closing-arch-frame {
+  position: relative;
+  padding: 3rem 1.85rem 2.5rem;
+  border-radius: 260px 260px 28px 28px;
+  border: 1.4px solid var(--border-gold-strong);
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #fffcf7 72%, #f5ebd4 100%);
+  box-shadow: var(--gold-shadow);
 }
 
 .closing-message {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.55rem;
+  font-size: clamp(1.6rem, 4.5vw, 2.35rem);
   color: var(--ink-primary);
-  margin: 0.65rem auto 1.35rem;
+  margin: 0.75rem auto 1.65rem;
+  max-width: 30ch;
 }
 
 .footer-bar {
-  margin-top: 2rem;
-  padding-top: 1.25rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid rgba(198, 161, 91, 0.34);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
 }
 
-/* Floating Audio Control & Bottom-Right Cursive Signature */
+.footer-brand-link {
+  color: var(--metallic-gold);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(198, 161, 91, 0.55);
+}
+
+/* Floating Audio Control (bottom-left so bottom-right signature stays clear) */
 .audio-fab {
   position: fixed;
-  left: max(1rem, calc(50% - 200px));
-  bottom: 0.9rem;
+  left: 1rem;
+  bottom: 1rem;
   z-index: 60;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.88rem;
+  gap: 0.5rem;
+  padding: 0.58rem 0.98rem;
   border-radius: 999px;
   border: 1px solid var(--border-gold-strong);
   background: rgba(255, 252, 247, 0.94);
   color: var(--ink-primary);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  box-shadow: 0 10px 24px rgba(176, 141, 69, 0.24);
+  letter-spacing: 0.08em;
+  box-shadow: 0 12px 30px rgba(176, 141, 69, 0.24);
   backdrop-filter: blur(8px);
   cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
+.audio-fab:hover {
+  transform: translateY(-2px);
+}
+
+/* Persistent Bottom-Right Cursive Signature */
 .host-signature-watermark {
   position: fixed;
-  right: max(0.85rem, calc(50% - 200px));
+  right: 1.15rem;
   bottom: 0.85rem;
   z-index: 60;
   pointer-events: none;
-  padding: 0.26rem 0.88rem 0.2rem;
+  padding: 0.3rem 1rem 0.25rem;
   border-radius: 999px;
   border: 1px solid rgba(198, 161, 91, 0.5);
   background: rgba(255, 252, 247, 0.92);
   backdrop-filter: blur(8px);
-  box-shadow: 0 8px 20px -10px rgba(176, 141, 69, 0.28);
+  box-shadow: 0 8px 24px -10px rgba(176, 141, 69, 0.28);
   font-family: var(--font-cursive);
-  font-size: 1.28rem;
+  font-size: clamp(1.32rem, 2.8vw, 1.78rem);
   line-height: 1.2;
+  letter-spacing: 0.02em;
   color: var(--metallic-gold);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.host-signature-watermark--cover {
+  background: rgba(255, 252, 247, 0.9);
+  border-color: rgba(198, 161, 91, 0.55);
+  color: var(--metallic-gold);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .host-phone-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.4rem 0.95rem;
+  padding: 0.42rem 1.05rem;
   border-radius: 999px;
   border: 1px solid var(--border-gold-strong);
   background: #ffffff;
   color: var(--ink-primary);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.host-phone-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--metallic-gold);
 }
